@@ -1,0 +1,20 @@
+version: '3.9'
+services:
+  api:
+    build:
+      context: ../services/api
+    container_name: edumind-api
+    ports:
+      - "8000:8000"
+
+  web:
+    image: node:20-alpine
+    container_name: edumind-web
+    working_dir: /workspace
+    command: sh -c "npm install && npm run dev:web"
+    volumes:
+      - ..:/workspace
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
